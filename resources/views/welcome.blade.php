@@ -1,0 +1,32 @@
+@extends('layout.master')
+@section('title', 'Welcome Page')
+
+@section('content')
+
+<form action="{{ route('create') }}" method="POST">
+    @csrf
+    <div class="mb3">
+        <label for="title_book">Title</label>
+        <input type="text" class="form-control" name="title">
+    </div>
+
+    <div class="mb3">
+        <label for="author_book">Author</label>
+        <input type="text" class="form-control" name="author">
+    </div>
+
+    <div class="mb3">
+        <label for="publisher_book">Publisher</label>
+        <input type="text" class="form-control" name="publisher">
+    </div>
+
+    <div class="mb3">
+        <label for="year_book">Year</label>
+        <input type="text" class="form-control" name="year">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+
+@endsection
