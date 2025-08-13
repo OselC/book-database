@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('author');
             $table->string('publisher');
             $table->year('year');
+            $table->bigInteger('category_id')->unsigned()->nullable();
+            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
         });
     }
 

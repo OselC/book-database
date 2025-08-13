@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,7 @@ class BookFactory extends Factory
         return [
             'title' => fake()->word(),
             'author' => fake()->name(),
-            'publisher' => fake()->name(),
+            'publisher' => fake()->word(),
             'year' => fake()->year(),
         ];
     }

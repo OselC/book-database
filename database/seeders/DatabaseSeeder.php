@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Book;
+use App\Models\Category;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Database\Factories\BookFactory;
@@ -26,6 +27,16 @@ class DatabaseSeeder extends Seeder
         //     BookSeeder::class,
         // ]);
 
-        Book::factory(50)->create();
+        $this->call([
+            // CategorySeeder::class,
+            // BookSeeder::class,
+            // PhoneSeeder::class,
+            // SupplierSeeder::class,
+            // SupplierBookSeeder::class,
+            CategorySeeder::class,
+            BookSeeder::class,
+        ]);
+
+        // Book::factory(50)->create();
     }
 }

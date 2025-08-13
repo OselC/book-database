@@ -19,6 +19,8 @@ class BookSeeder extends Seeder
             'author' => 'JK Rowling',
             'publisher' => 'Gramedia',
             'year' => '1990',
+            'category_id' => '1',
+            'book_gambar' => 'sada',
         ]);
     }
 }

@@ -10,6 +10,9 @@
             <th scope="col">Author</th>
             <th scope="col">Publisher</th>
             <th scope="col">Year</th>
+            <th scope="col">Category</th>
+            <th scope="col">Image</th> 
+            <th scope="col">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -20,6 +23,22 @@
                 <td>{{$b->author}}</td>
                 <td>{{$b->publisher}}</td>
                 <td>{{$b->year}}</td>
+                <td>{{ $b->category->name }}</td>
+                <td><img src="{{ asset('storage/Image' . $b->book_gambar) }}" style="width: 50px; height: 50px"></td>
+                <td>
+                    <a href="{{ route('edit', $b->id) }}" class="btn btn-success">Update</a>
+                    <form action="{{ route('delete', $b->id) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+                {{-- <td>{{$b->category->name}}</td> --}}
+                {{-- <td>@foreach ($b->supplier as $book)
+                    <td>{{$b->name}}</td>
+                    <td>{{$b->location}}</td>
+                @endforeach --}}
+            </td>
                 </tr>
             @endforeach
         </tbody>
