@@ -6,6 +6,8 @@ use Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Mail\LoginNotification;
+use Illuminate\Support\Facades\Mail;
 
 class AuthController extends Controller
 {
@@ -25,6 +27,8 @@ class AuthController extends Controller
         ]);
 
         if(Auth::attempt($req->only('email', 'password'))){
+            Mail::to(Auth::user())->send(new LoginNotification(Auth::user()));
+
             return redirect()->intended('/');
         }
 
@@ -46,9 +50,14 @@ class AuthController extends Controller
             'password' => Hash::make($req->password),
         ]);
 
-        Auth::attempt($req->only('email', 'password'));
+        if(Auth::attempt($req->only('email', 'password'))){
+            return redirect()->intended('/');
+        }
 
-        return redirect()->intended('/');
+        return back()->withErrors([
+            'email' => 'the provided credentials do not match our records.',
+        ]);
+
     }
 
     public function logout(){

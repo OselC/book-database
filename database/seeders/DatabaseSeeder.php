@@ -27,16 +27,16 @@ class DatabaseSeeder extends Seeder
         //     BookSeeder::class,
         // ]);
 
-        $this->call([
+        // $this->call([
             // CategorySeeder::class,
             // BookSeeder::class,
             // PhoneSeeder::class,
             // SupplierSeeder::class,
             // SupplierBookSeeder::class,
-            CategorySeeder::class,
-            BookSeeder::class,
-        ]);
+            // CategorySeeder::class,
+            // BookSeeder::class,
+        // ]);
 
-        // Book::factory(50)->create();
+        Book::factory(50)->create();
     }
 }

@@ -68,7 +68,7 @@ class BookController extends Controller
     {
         // $books = DB::table('books')->join('categories', 'books.category_id', '-', 'categories.id')->get();
         // $books = DB::table('books')->where('author', 'JK Rowling')->orderBy('created_at')->get();
-        $books = Book::all();
+        $books = Book::paginate(10);
         // dd($books);
         return view('list', compact('books'));
     }
